@@ -67,3 +67,5 @@ functions/lib/
 # Extra environment files
 .env.*
 !.env.example
+.vscode
+.idea
