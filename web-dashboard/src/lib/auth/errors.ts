@@ -1,6 +1,12 @@
 import {FirebaseError} from 'firebase/app'
 
 const messages: Record<string, string> = {
+    // Own error codes and their user friendly messages
+    'validation/missing-email': 'Please enter your email address.',
+    'validation/missing-password': 'Please enter your password.',
+    'validation/missing-both': 'Please enter your email and password.',
+
+    // Firebase Authentication error codes and their user friendly messages
     'auth/invalid-credential': 'Incorrect credentials provided. Please check your login details and try again.',
     'auth/wrong-password': 'Incorrect credentials provided. Please check your login details and try again.',
     'auth/user-not-found': 'Incorrect credentials provided. Please check your login details and try again.',
@@ -22,4 +28,21 @@ export function getErrorMessage(error: unknown): string {
         return messages[error.code];
     }
     return 'Something went wrong. Please try again.';
+}
+
+/**
+ * Validates the sign-in form inputs for email and password.
+ * @param email user entered email address
+ * @param password user entered password
+ * @returns A string containing the validation error message, or an empty string if inputs are valid.
+ */
+export function validateSignIn(email: string, password: string): string {
+    const hasEmail = email.trim() !== '';
+    const hasPassword = password !== '';
+
+    if (!hasEmail && !hasPassword) return messages['validation/missing-both'];
+    if (!hasEmail) return messages['validation/missing-email'];
+    if (!hasPassword) return messages['validation/missing-password'];
+
+    return '';
 }
