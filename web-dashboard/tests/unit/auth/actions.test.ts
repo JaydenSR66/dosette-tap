@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import {describe, it, expect, beforeEach, vi} from 'vitest';
 import { GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import { signInWithGoogle, signInWithEmail, logout } from '#lib/auth/actions.js';
 
@@ -14,6 +14,11 @@ vi.mock('firebase/auth', () => ({
     signInWithEmailAndPassword: vi.fn(),
     signOut: vi.fn()
 }));
+
+// Reset the mocks before each test to ensure they don't affect each other
+beforeEach(() => {
+    vi.resetAllMocks();
+});
 
 // Validate that the Google sign-in pop-up is opened with the correct provider.
 describe('signInWithGoogle', () => {
