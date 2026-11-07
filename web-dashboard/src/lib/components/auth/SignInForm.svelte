@@ -16,7 +16,7 @@
         event.preventDefault();
 
         // Used to send our own validation messages rather than the default browser messages
-        const validationError  = validateSignIn(email, password);
+        const validationError  = validateSignIn({email, password});
         onError(validationError);
         if (validationError) return;
 
