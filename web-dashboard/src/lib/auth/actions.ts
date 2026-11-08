@@ -37,10 +37,10 @@ export async function signUpWithEmail(forename: string, surname: string, email: 
 /**
  * Saves the user's profile details for a user by saving their profile details to Firestore.
  * @param details The profile details provided by the user, including forename, surname, date of birth, gender and phone number.
- * @param acceptingTerms True if the Google signup users are accepting the terms, false if the email signup user has already accepted the terms.
+ * @param isNewProfile True if the user has no profile yet for Google users, so the creation time is recorded.
  * @throws Will throw an error if the user is not logged in.
  */
-export async function saveProfileDetails(details: ProfileDetails, acceptingTerms: boolean) {
+export async function saveProfileDetails(details: ProfileDetails, isNewProfile: boolean) {
     const user = auth.currentUser;
     if (!user) throw new Error('User not found'); // If the user is not logged in, throw an error
 
@@ -55,11 +55,11 @@ export async function saveProfileDetails(details: ProfileDetails, acceptingTerms
     // Optional fields are only saved if they are completed, as Firestore rejects undefined values
     if (details.phone) profile.phone = details.phone.trim();
 
-    // Google users have no profile yet, record their terms acceptance and creation time now
-    if (acceptingTerms) {
-        profile.termsAcceptedAt = serverTimestamp();
-        profile.createdAt = serverTimestamp();
-    }
+    // Everyone accepts the terms during onboarding
+    profile.termsAcceptedAt = serverTimestamp();
+
+    // Google users don't have a profile yet, so we record the creation time for them
+    if (isNewProfile) profile.createdAt = serverTimestamp();
 
     await setDoc(doc(db, 'users', user.uid), profile, { merge: true }); // Merge the new profile data with any existing data in Firestore
 }

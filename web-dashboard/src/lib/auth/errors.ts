@@ -77,12 +77,11 @@ export function getAge(dateOfBirth: string, currentDate: Date = new Date()): num
 /**
  * Validates the profile details provided by the user during onboarding.
  * @param details The profile details provided by the user, forename, surname, date of birth, gender and phone number.
- * @param needsTerms True if the user needs to accept the terms, false if they have already accepted them.
  * @param termsAccepted True if the user has accepted the terms, false if they have not.
  * @param today The current date to use for age calculation. Defaults to the current date if not provided.
  * @returns A string containing the validation error message or an empty string if inputs are valid.
  */
-export function validateProfileDetails(details: ProfileDetails, needsTerms: boolean, termsAccepted: boolean, today: Date = new Date()): string {
+export function validateProfileDetails(details: ProfileDetails, termsAccepted: boolean, today: Date = new Date()): string {
     const { forename, surname, dateOfBirth, gender, phone } = details;
 
     // Validate that the forename, surname, and date of birth are provided and valid
@@ -99,8 +98,8 @@ export function validateProfileDetails(details: ProfileDetails, needsTerms: bool
     // Phone number is optional, but if provided it must be a valid UK mobile number starting with 07 and 11 digits long
     if (phone && !/^07\d{9}$/.test(phone.replace(/\s+/g, ''))) return messages['validation/invalid-phone'];
 
-    // If Google users are onboarding, they must accept the terms. If they haven't, return an error message.
-    if (needsTerms && !termsAccepted) return messages['validation/terms-not-accepted'];
+    // Everyone must accept the terms during onboarding
+    if (!termsAccepted) return messages['validation/terms-not-accepted'];
 
     return '';
 }

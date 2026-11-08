@@ -83,7 +83,6 @@ describe('signUpWithEmail', () => {
         expect(setDoc).toHaveBeenCalledWith('user-doc', {
             forename: 'John', // Check the names are trimmed before saving
             surname: 'Doe',
-            termsAcceptedAt: 'now',
             createdAt: 'now'
         });
     });

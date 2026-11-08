@@ -32,7 +32,6 @@ describe('validateSignUp', () => {
         email: 'johndoe@example.com',
         password: 'password123',
         confirmPassword: 'password123',
-        termsAccepted: true
     };
 
     // Validate sign-up form inputs for when everything is filled in correctly.
@@ -48,8 +47,7 @@ describe('validateSignUp', () => {
         ['the email has no @', { email: 'example' }, 'Please enter a valid email address.'],
         ['the password is blank', { password: '', confirmPassword: '' }, 'Please enter your password.'],
         ['the password is too short', { password: 'short', confirmPassword: 'short' }, 'Your password must be at least 8 characters.'],
-        ['the passwords do not match', { confirmPassword: 'different1' }, 'The passwords do not match. Please ensure both password fields are identical.'],
-        ['the terms are not accepted', { termsAccepted: false }, 'You must agree to the Terms of Service and Privacy Policy.']
+        ['the passwords do not match', { confirmPassword: 'different1' }, 'The passwords do not match. Please ensure both password fields are identical.']
     ])('Returns an error when %s', (_, change, expected) => {
         expect(validateSignUp({ ...valid, ...change })).toBe(expected);
     });
