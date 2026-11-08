@@ -50,10 +50,10 @@ export async function saveProfileDetails(details: ProfileDetails, acceptingTerms
         forename : details.forename.trim(),
         surname : details.surname.trim(),
         dateOfBirth : details.dateOfBirth,
+        gender: details.gender
     };
 
     // Optional fields are only saved if they are completed, as Firestore rejects undefined values
-    if (details.gender) profile.gender = details.gender;
     if (details.phone) profile.phone = details.phone.trim();
 
     // Google users have no profile yet, record their terms acceptance and creation time now

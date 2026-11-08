@@ -5,6 +5,7 @@ export const messages: Record<string, string> = {
     'validation/missing-both': 'Please enter your email and password.',
     'validation/missing-forename': 'Please enter your forename.',
     'validation/missing-surname': 'Please enter your surname.',
+    'validation/missing-gender': 'Please select your gender, or choose "Prefer not to say".',
     'validation/invalid-email': 'Please enter a valid email address.',
     'validation/short-password': 'Your password must be at least 8 characters.',
     'validation/passwords-do-not-match': 'The passwords do not match. Please ensure both password fields are identical.',

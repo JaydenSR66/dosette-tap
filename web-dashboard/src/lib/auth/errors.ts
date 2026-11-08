@@ -1,29 +1,6 @@
 import {FirebaseError} from 'firebase/app'
-import type { SignInDetails, SignUpDetails } from './errors.types.js'
+import  { messages, type SignInDetails, type SignUpDetails } from './errors.types.js'
 import type { ProfileDetails } from "#lib/auth/actions.types.js";
-
-const messages: Record<string, string> = {
-    // Own error codes and their user friendly messages
-    'validation/missing-email': 'Please enter your email address.',
-    'validation/missing-password': 'Please enter your password.',
-    'validation/missing-both': 'Please enter your email and password.',
-    'validation/missing-forename': 'Please enter your forename.',
-    'validation/missing-surname': 'Please enter your surname.',
-    'validation/invalid-email': 'Please enter a valid email address.',
-    'validation/short-password': 'Your password must be at least 8 characters.',
-    'validation/passwords-do-not-match': 'The passwords do not match. Please ensure both password fields are identical.',
-    'validation/terms-not-accepted': 'You must agree to the Terms of Service and Privacy Policy.',
-
-    // Firebase Authentication error codes and their user friendly messages
-    'auth/invalid-credential': 'Incorrect credentials provided. Please check your login details and try again.',
-    'auth/wrong-password': 'Incorrect credentials provided. Please check your login details and try again.',
-    'auth/user-not-found': 'Incorrect credentials provided. Please check your login details and try again.',
-    'auth/email-already-in-use': 'The email address is already in use by another account.',
-    'auth/invalid-email': 'The email address is not valid.',
-    'auth/weak-password': 'The password is too weak. Please choose a stronger password.',
-    'auth/too-many-requests': 'Too many requests. Please try again later.',
-    'auth/popup-closed-by-user': ''
-}
 
 /**
  * Returns a friendly error message based on the provided FirebaseError.
@@ -106,13 +83,14 @@ export function getAge(dateOfBirth: string, currentDate: Date = new Date()): num
  * @param today The current date to use for age calculation. Defaults to the current date if not provided.
  * @returns A string containing the validation error message or an empty string if inputs are valid.
  */
-export function validateProfileDetails(details: ProfileDetails, needsTerms: boolean, termsAccepted: boolean, today: Date = new Date()) {
-    const { forename, surname, dateOfBirth, phone } = details;
+export function validateProfileDetails(details: ProfileDetails, needsTerms: boolean, termsAccepted: boolean, today: Date = new Date()): string {
+    const { forename, surname, dateOfBirth, gender, phone } = details;
 
     // Validate that the forename, surname, and date of birth are provided and valid
     if (!forename.trim()) return messages['validation/missing-forename'];
     if (!surname.trim()) return messages['validation/missing-surname'];
     if (dateOfBirth === '') return messages['validation/missing-date-of-birth'];
+    if (!gender) return messages['validation/missing-gender'];
 
     // Ensure the date of birth is in the correct format and is a valid age
     const age = getAge(dateOfBirth, today);
