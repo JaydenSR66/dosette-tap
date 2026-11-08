@@ -11,4 +11,8 @@
         bind:error
 >
     <SignInForm onError={(message) => (error = message)}/>
+
+    <p class="text-muted-foreground text-center text-sm">
+        Don't have an account? <a href="/signup" class="underline">Sign up</a>
+    </p>
 </AuthCard>

@@ -32,15 +32,15 @@
     }
 </script>
 
-<form onsubmit={handleSubmit}>
+<form novalidate onsubmit={handleSubmit}>
     <div class="flex flex-col gap-6">
         <div class="grid gap-2">
             <Label for="email">Email</Label>
-            <Input id="email" type="email" placeholder="you@example.com" bind:value={email} />
+            <Input id="email" type="email" placeholder="you@example.com" autocomplete="email" bind:value={email} />
         </div>
         <div class="grid gap-2">
             <Label for="password">Password</Label>
-            <Input id="password" type="password" placeholder="must have at least 8 characters" bind:value={password} />
+            <Input id="password" type="password" placeholder="must have at least 8 characters" autocomplete="new-password" bind:value={password} />
         </div>
         <Button type="submit" class="w-full" disabled={busy}>Sign In</Button>
     </div>
