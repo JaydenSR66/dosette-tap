@@ -9,7 +9,7 @@
 
 	let { children } = $props();
 
-	const publicPages = ['/login']
+	const publicPages = ['/login', '/signup']
 	const isPublicPage = $derived(publicPages.includes(page.url.pathname));
 
 	// If the user is not logged in and the page is not public, redirect to login.
