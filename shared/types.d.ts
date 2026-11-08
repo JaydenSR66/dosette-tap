@@ -18,6 +18,7 @@ export interface UserProfile {
     gender?: Gender;
     phone?: string; // carers only
     termsAcceptedAt: Timestamp;
+    onboardedAt?: Timestamp;
     createdAt: Timestamp;
 }
 
