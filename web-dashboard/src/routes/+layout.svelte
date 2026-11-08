@@ -43,7 +43,7 @@
 <!-- Only show the page once Firebase has checked who is signed in and only if the user is signed in or the page is public -->
 {#if canShowPage}
     <!-- Show the header only to signed in users on private pages -->
-    {#if authState.user && !isPublicPage}
+    {#if authState.user && !isPublicPage && !isOnboardingPage}
         <!-- Main header -->
         <header class="flex items-center justify-between border-b px-6 py-3">
             <span class="font-semibold">DosettaTap</span>
