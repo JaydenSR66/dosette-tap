@@ -37,7 +37,7 @@ export function validateSignIn(details: SignInDetails): string {
  * @returns A string containing the validation error message or an empty string if inputs are valid.
  */
 export function validateSignUp(details: SignUpDetails): string {
-    const {forename, surname, email, password, confirmPassword, termsAccepted } = details;
+    const {forename, surname, email, password, confirmPassword } = details;
     const hasForename = forename.trim() !== '';
     const hasSurname = surname.trim() !== '';
     const hasEmail = email.trim() !== '';
@@ -49,7 +49,6 @@ export function validateSignUp(details: SignUpDetails): string {
     if (!password) return messages['validation/missing-password'];
     if (password.length < 8) return messages['validation/short-password'];
     if (password !== confirmPassword) return messages['validation/passwords-do-not-match'];
-    if (!termsAccepted) return messages['validation/terms-not-accepted'];
 
     return '';
 }

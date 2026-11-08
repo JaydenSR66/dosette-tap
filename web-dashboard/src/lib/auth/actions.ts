@@ -30,7 +30,6 @@ export async function signUpWithEmail(forename: string, surname: string, email: 
     await setDoc(doc(db, 'users', user.uid), {
         forename: first,
         surname: last,
-        termsAcceptedAt: serverTimestamp(),
         createdAt: serverTimestamp()
     });
 }

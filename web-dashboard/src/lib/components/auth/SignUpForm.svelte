@@ -2,7 +2,6 @@
     import { Button } from '#lib/components/ui/button/index.js';
     import { Input } from '#lib/components/ui/input/index.js';
     import { Label } from '#lib/components/ui/label/index.js';
-    import { Checkbox } from '#lib/components/ui/checkbox/index.js';
     import { signUpWithEmail } from '#lib/auth/actions.js';
     import {getErrorMessage, validateSignUp} from '#lib/auth/errors.js';
 
@@ -13,7 +12,6 @@
     let email = $state('');
     let password = $state('');
     let confirmPassword  = $state('');
-    let termsAccepted = $state(false);
     let busy = $state(false);
 
     // Handle the form submission for email/password sign-up
@@ -21,7 +19,7 @@
         event.preventDefault();
 
         // Used to send our own validation messages rather than the default browser messages
-        const validationError = validateSignUp({ forename, surname, email, password, confirmPassword, termsAccepted });
+        const validationError = validateSignUp({ forename, surname, email, password, confirmPassword });
         onError(validationError);
         if (validationError) return;
 
@@ -64,13 +62,6 @@
         <div class="grid gap-2">
             <Label for="confirm-password">Confirm password</Label>
             <Input id="confirm-password" type="password" autocomplete="new-password" bind:value={confirmPassword} />
-        </div>
-
-        <div class="flex items-start gap-2">
-            <Checkbox id="terms" bind:checked={termsAccepted} />
-            <Label for="terms" class="text-sm leading-snug font-normal">
-                I have read and agree to the Terms of Service and Privacy Policy
-            </Label>
         </div>
 
         <Button type="submit" class="w-full" disabled={busy}>Create Account</Button>
