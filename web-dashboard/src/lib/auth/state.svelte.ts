@@ -14,6 +14,9 @@ class AuthState {
     // The user's profile is complete once onboarding has been finished
     profileComplete = $derived(!!this.profile?.onboardedAt);
 
+    // The details step of onboarding is done once the date of birth has been saved
+    hasProfileDetails = $derived(!!this.profile?.dateOfBirth);
+
     constructor() {
         onAuthStateChanged(auth, async (firebaseUser) => {
             this.loading = true;

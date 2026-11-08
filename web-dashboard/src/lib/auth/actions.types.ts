@@ -1,6 +1,6 @@
 import type {Gender} from "@shared/types";
 
-export interface OnboardingDetails {
+export interface ProfileDetails  {
     forename: string;
     surname: string;
     dateOfBirth: string; // YYYY-MM-DD

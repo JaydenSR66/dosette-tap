@@ -9,6 +9,10 @@ export const messages: Record<string, string> = {
     'validation/short-password': 'Your password must be at least 8 characters.',
     'validation/passwords-do-not-match': 'The passwords do not match. Please ensure both password fields are identical.',
     'validation/terms-not-accepted': 'You must agree to the Terms of Service and Privacy Policy.',
+    'validation/missing-date-of-birth': 'Please enter your date of birth.',
+    'validation/invalid-date-of-birth': 'Please enter a valid date of birth.',
+    'validation/under-18': 'You must be 18 or over to use DosetteTap.',
+    'validation/invalid-phone': 'Please enter a valid UK mobile number, e.g. 07700 900123.',
 
     // Firebase Authentication error codes and their user friendly messages
     'auth/invalid-credential': 'Incorrect credentials provided. Please check your login details and try again.',
