@@ -1,4 +1,5 @@
 import {FirebaseError} from 'firebase/app'
+import type { SignInDetails, SignUpDetails } from './errors.types.js'
 
 const messages: Record<string, string> = {
     // Own error codes and their user friendly messages
@@ -35,11 +36,6 @@ export function getErrorMessage(error: unknown): string {
     return 'Something went wrong. Please try again.';
 }
 
-export interface SignInDetails {
-    email: string;
-    password: string;
-}
-
 /**
  * Validates the sign-in form inputs.
  * @param details The details entered in the sign-in form.
@@ -55,15 +51,6 @@ export function validateSignIn(details: SignInDetails): string {
     if (!hasPassword) return messages['validation/missing-password'];
 
     return '';
-}
-
-export interface SignUpDetails {
-    forename: string;
-    surname: string;
-    email: string;
-    password: string;
-    confirmPassword: string;
-    termsAccepted: boolean;
 }
 
 /**
