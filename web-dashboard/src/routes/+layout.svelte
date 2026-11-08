@@ -9,15 +9,29 @@
 
 	let { children } = $props();
 
-	const publicPages = ['/login', '/signup']
+	// Define public pages that do not require authentication
+	const publicPages = ['/login', '/signup'];
 	const isPublicPage = $derived(publicPages.includes(page.url.pathname));
+
+	// Define onboarding page that require the user to complete onboarding
+	const isOnboardingPage = $derived(page.url.pathname.startsWith('/onboarding'));
+
+	// Check if the user is logged in and has completed onboarding
+	const isOnboardingComplete = $derived(!!authState.user && !!authState.profileComplete);
+
+	// Determine if the current page can be shown based on authentication and onboarding status
+	const canShowPage = $derived(
+			!authState.loading &&
+			(!authState.user ? isPublicPage : isOnboardingComplete ? isOnboardingPage : !isPublicPage && !isOnboardingPage)
+	);
 
 	// If the user is not logged in and the page is not public, redirect to login.
 	// If the user is logged in and the page is public, redirect to home.
 	$effect(() => {
 		if (authState.loading) return;
 		if (!authState.user && !isPublicPage) goto('/login');
-		if (authState.user && isPublicPage) goto('/');
+		if (!isOnboardingComplete && !isOnboardingPage) goto('/onboarding');
+		if (authState.user && isOnboardingComplete && (isPublicPage || isOnboardingPage)) goto('/');
 	});
 </script>
 
@@ -26,7 +40,7 @@
 </svelte:head>
 
 <!-- Only show the page once Firebase has checked who is signed in and only if the user is signed in or the page is public -->
-{#if !authState.loading && (authState.user || isPublicPage)}
+{#if canShowPage}
 	<!-- Show the header only to signed in users on private pages -->
 	{#if authState.user && !isPublicPage}
 		<!-- Main header -->
