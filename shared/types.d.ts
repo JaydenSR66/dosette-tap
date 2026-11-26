@@ -62,8 +62,9 @@ export interface AlertSettings {
 export interface Member {
     role: Role;
     relationship?: string; // carers only
-    receivesAlerts?: boolean; // carers only
-    joinedAt: Timestamp;
+    receiveEscalationAlerts?: boolean; // carers only
+    receiveTakenAlerts?: boolean; // carers only
+    joinedAt: Timestamp
 }
 
 // invites/{code}
@@ -81,6 +82,7 @@ export type DoseStatus = 'pending' | 'taken' | 'missed';
 export interface DoseRecord {
     scheduledDoseId: string;
     dueAt: Timestamp;
+    escalatedAt: Timestamp;
     status: DoseStatus;
     takenAt?: Timestamp;
     tapEventId?: string;
