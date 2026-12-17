@@ -73,7 +73,7 @@ export interface Invite {
     role: 'carer' | 'patient';
     createdBy: string;
     expiresAt: Timestamp;
-    used: boolean;
+    usedBy?: boolean;
 }
 
 export type DoseStatus = 'pending' | 'taken' | 'missed';
