@@ -18,6 +18,7 @@ export const messages: Record<string, string> = {
     'validation/missing-patient-surname': "Please enter the patient's surname.",
     'validation/missing-patient-date-of-birth': "Please enter the patient's date of birth.",
     'validation/consent-not-confirmed': 'Please confirm the patient has agreed to their medication being tracked.',
+    'validation/missing-invite-code': 'Please enter your invite code.',
 
     // Firebase Authentication error codes and their user friendly messages
     'auth/invalid-credential': 'Incorrect credentials provided. Please check your login details and try again.',

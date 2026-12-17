@@ -25,3 +25,13 @@ export function validatePatientDetails(details: PatientDetails, consentConfirmed
 
     return '';
 }
+
+/**
+ * Validates an invite code before it is sent to be checked
+ * @param code The invite code entered by the user
+ * @returns A string with validation error message or an empty string if the code is entered
+ */
+export function validateInviteCode(code: string): string {
+    if (!code.trim()) return messages['validation/missing-invite-code'];
+    return '';
+}
