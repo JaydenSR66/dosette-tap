@@ -14,6 +14,10 @@ export const messages: Record<string, string> = {
     'validation/invalid-date-of-birth': 'Please enter a valid date of birth.',
     'validation/under-18': 'You must be 18 or over to use DosetteTap.',
     'validation/invalid-phone': 'Please enter a valid UK mobile number, e.g. 07700 900123.',
+    'validation/missing-patient-forename': "Please enter the patient's forename.",
+    'validation/missing-patient-surname': "Please enter the patient's surname.",
+    'validation/missing-patient-date-of-birth': "Please enter the patient's date of birth.",
+    'validation/consent-not-confirmed': 'Please confirm the patient has agreed to their medication being tracked.',
 
     // Firebase Authentication error codes and their user friendly messages
     'auth/invalid-credential': 'Incorrect credentials provided. Please check your login details and try again.',
