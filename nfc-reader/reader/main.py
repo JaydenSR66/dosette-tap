@@ -2,7 +2,7 @@
 
 import time
 from nfc_reader import NFCReader
-from config import TAP_COOLDOWN_SECONDS, LED_RESULT_SECONDS, LED_MIN_FLASH_SECONDS
+from config import TAP_COOLDOWN_SECONDS, LED_RESULT_SECONDS
 from device import get_reader_id
 from tap_message import build_tap_message
 from uploader import TapUploader
@@ -24,18 +24,10 @@ last_uid = None
 last_tap_time = 0
 nfc_tag_present = False # Check whether an NFC tag is currently being held on the reader
 
-def wait_for_min_flash(flash_started):
-    # Keep flashing until the minimum time has passed
-    elapsed = time.monotonic() - flash_started
-    if elapsed < LED_MIN_FLASH_SECONDS:
-        time.sleep(LED_MIN_FLASH_SECONDS - elapsed)
-
-
 def upload_saved_taps():
     taps = load_taps()
     print(f"Uploading {len(taps)} saved taps")
     leds.flash_yellow()
-    flash_started = time.monotonic()
 
     for i, tap in enumerate(taps):
         try:
@@ -44,13 +36,11 @@ def upload_saved_taps():
             # Connection lost again, keep this tap and any tap after it for next time
             replace_taps(taps[i:])
             print("Failed: To send tap to AWS, saving tap locally")
-            wait_for_min_flash(flash_started)
             leds.yellow()
             return
 
     replace_taps([])  # All taps sent to AWS successfully so delete the file
     print("All saved taps uploaded")
-    wait_for_min_flash(flash_started)
     leds.yellow()  # Back to idle
 
 while True:
@@ -81,22 +71,18 @@ while True:
 
             if uploader.is_connected():
                 leds.flash_yellow()  # AWS is online, flash yellow while the tap message is being sent
-                flash_started = time.monotonic()
 
                 try:
                     uploader.send_tap(tap_message)
                     sent = True
                 except RuntimeError:
-                        sent = False
-                        print("Failed: To send tap to AWS, saving tap locally")
+                    sent = False
+                    print("Failed: To send tap to AWS, saving tap locally")
 
-                        try:
-                            save_tap(tap_message)
-                        except OSError:
-                            print("Failed: Could not save tap locally")
-
-                # Keep flashing until the minimum time has passed
-                wait_for_min_flash(flash_started)
+                    try:
+                        save_tap(tap_message)
+                    except OSError:
+                        print("Failed: Could not save tap locally")
 
             else:
                 try:
@@ -106,7 +92,6 @@ while True:
                 except OSError:
                     print("Failed: Could not save tap locally")
                     sent = False
-
 
             if sent:
                 leds.green() # Display green for AWS successful confirmation or saved locally
