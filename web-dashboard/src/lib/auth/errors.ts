@@ -10,5 +10,11 @@ export function getErrorMessage(error: unknown): string {
     if (error instanceof FirebaseError && error.code in messages ) {
         return messages[error.code];
     }
+
+    // Cloud Functions send their own friendly messages
+    if (error instanceof FirebaseError && error.code.startsWith('functions/') && error.code !== 'functions/internal') {
+        return error.message;
+    }
+
     return 'Something went wrong. Please try again.';
 }

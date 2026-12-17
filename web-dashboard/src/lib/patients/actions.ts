@@ -1,10 +1,14 @@
 import { collection, doc, writeBatch, serverTimestamp } from 'firebase/firestore';
 import type { AlertSettings } from '@shared/types';
-import { auth, db } from '#lib/firebase.js';
+import { auth, db, functions } from '#lib/firebase.js';
 import type { PatientDetails } from './patients.types.js';
+import { httpsCallable } from 'firebase/functions';
 
 // Default alert timings for a new patient, these can be changed later in the dashboard
 const defaultAlerts: AlertSettings = { remindAfterMinutes: 15, escalateAfterMinutes: 60 };
+
+// The joinWithInvite Cloud Function, it takes an invite code and returns the patient's ID
+const joinWithInviteFunction = httpsCallable<{ code: string }, { patientId: string }>(functions, 'joinWithInvite');
 
 /**
  * Creates a new patient and adds the signed in user as their primary carer.
@@ -43,4 +47,14 @@ export async function createPatient(details: PatientDetails): Promise<string> {
 
     await batch.commit(); // Saves both together, if either fails then neither is saved
     return patientRef.id;
+}
+
+/**
+ * Joins a patient using an invite code. The Cloud Function checks the code and adds the user as a member
+ * @param code The invite code the user was given.
+ * @returns The ID of the patient they joined.
+ */
+export async function joinWithInvite(code: string): Promise<string> {
+    const result = await joinWithInviteFunction({ code: code.trim() });
+    return result.data.patientId;
 }
