@@ -46,3 +46,14 @@ export async function saveProfileDetails(details: ProfileDetails, isNewProfile: 
 
     await setDoc(doc(db, 'users', user.uid), profile, { merge: true }); // Merge the new profile data with any existing data in Firestore
 }
+
+/**
+ * Marks onboarding as finished for the signed in user, so they are taken to the dashboard.
+ * @throws an error if the user is not logged in.
+ */
+export async function completeOnboarding() {
+    const user = auth.currentUser;
+    if (!user) throw new Error('User not found'); // If the user is not logged in, throw an error
+
+    await setDoc(doc(db, 'users', user.uid), { onboardedAt: serverTimestamp() }, { merge: true });
+}
