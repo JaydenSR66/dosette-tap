@@ -1,8 +1,7 @@
 <script lang="ts">
     import AuthLayout from '#lib/components/layout/AuthLayout.svelte';
     import ProfileDetailsForm from '#lib/components/onboarding/ProfileDetailsForm.svelte';
-    import { FieldDescription } from '#lib/components/ui/field/index.js';
-    import { logout } from '#lib/auth/actions.js';
+    import SignOutLink from '#lib/components/onboarding/SignOutLink.svelte';
 
     let error = $state('');
 </script>
@@ -16,10 +15,7 @@
 >
     <ProfileDetailsForm onError={(message) => (error = message)} />
 
-    <!-- Lets someone who signed in with the wrong account get out of onboarding -->
     {#snippet below()}
-        <FieldDescription class="text-center">
-            Not you? <button type="button" class="underline underline-offset-4" onclick={logout}>Sign out</button>
-        </FieldDescription>
+        <SignOutLink />
     {/snippet}
 </AuthLayout>
