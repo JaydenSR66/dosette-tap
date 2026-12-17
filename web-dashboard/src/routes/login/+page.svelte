@@ -6,7 +6,7 @@
 </script>
 
 <AuthCard
-        title="Sign In to DosettaTap"
+        title="Sign In to DosetteTap"
         description="Enter your credentials below to access your account."
         bind:error
 >

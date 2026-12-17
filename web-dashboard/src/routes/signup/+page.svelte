@@ -7,7 +7,7 @@
 
 <AuthCard
         title="Create an Account"
-        description="Sign up to start using DosettaTap."
+        description="Sign up to start using DosetteTap."
         bind:error
 >
     <SignUpForm onError={(message) => (error = message)}/>

@@ -2,7 +2,7 @@ import { initializeApp } from 'firebase/app';
 import { getAuth, connectAuthEmulator } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
 
-// Dosetta Tap web app configuration
+// DosetteTap web app configuration
 const firebaseConfig = {
 	apiKey: 'AIzaSyBLCyJ4J1l7wZwXTAQZWgG25N9zoV8gOow',
 	authDomain: 'dosetta-tap.firebaseapp.com',

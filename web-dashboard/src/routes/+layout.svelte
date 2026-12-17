@@ -46,7 +46,7 @@
     {#if authState.user && !isPublicPage && !isOnboardingPage}
         <!-- Main header -->
         <header class="flex items-center justify-between border-b px-6 py-3">
-            <span class="font-semibold">DosettaTap</span>
+            <span class="font-semibold">DosetteTap</span>
             <div class="flex items-center gap-4 text-sm">
 				<span class="text-muted-foreground">
 					{authState.user.displayName ?? authState.user.email}
