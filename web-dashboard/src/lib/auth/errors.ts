@@ -37,14 +37,9 @@ export function validateSignIn(details: SignInDetails): string {
  * @returns A string containing the validation error message or an empty string if inputs are valid.
  */
 export function validateSignUp(details: SignUpDetails): string {
-    const {forename, surname, email, password, confirmPassword } = details;
-    const hasForename = forename.trim() !== '';
-    const hasSurname = surname.trim() !== '';
-    const hasEmail = email.trim() !== '';
+    const { email, password, confirmPassword } = details;
 
-    if (!hasForename) return messages['validation/missing-forename'];
-    if (!hasSurname) return messages['validation/missing-surname'];
-    if (!hasEmail) return messages['validation/missing-email'];
+    if (!email.trim()) return messages['validation/missing-email'];
     if (!email.includes('@')) return messages['validation/invalid-email'];
     if (!password) return messages['validation/missing-password'];
     if (password.length < 8) return messages['validation/short-password'];

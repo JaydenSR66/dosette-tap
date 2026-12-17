@@ -27,8 +27,6 @@ describe('validateSignIn', () => {
 describe('validateSignUp', () => {
     // A correctly filled in form, each test below changes one field.
     const valid = {
-        forename: 'John',
-        surname: 'Doe',
         email: 'johndoe@example.com',
         password: 'password123',
         confirmPassword: 'password123',
@@ -41,8 +39,6 @@ describe('validateSignUp', () => {
 
     // Validate that each invalid field returns the correct error message.
     it.each([
-        ['the forename is blank', { forename: ' ' }, 'Please enter your forename.'],
-        ['the surname is blank', { surname: ' ' }, 'Please enter your surname.'],
         ['the email is blank', { email: '' }, 'Please enter your email address.'],
         ['the email has no @', { email: 'example' }, 'Please enter a valid email address.'],
         ['the password is blank', { password: '', confirmPassword: '' }, 'Please enter your password.'],

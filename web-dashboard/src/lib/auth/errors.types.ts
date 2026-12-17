@@ -32,8 +32,6 @@ export interface SignInDetails {
 }
 
 export interface SignUpDetails {
-    forename: string;
-    surname: string;
     email: string;
     password: string;
     confirmPassword: string;

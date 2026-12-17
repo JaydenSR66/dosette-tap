@@ -9,46 +9,29 @@ export const signInWithEmail = (email: string, password: string) => signInWithEm
 
 export const logout = () => signOut(auth);
 
-/**
- * Creates a new user with the given email and password, updates their profile with the provided forename and surname
- * and stores additional user information in Firestore.
- * @param forename User's first name
- * @param surname User's last name
- * @param email User's email address
- * @param password User's password
- */
-export async function signUpWithEmail(forename: string, surname: string, email: string, password: string) {
-    const first = forename.trim();
-    const last = surname.trim();
-
-    const { user } = await createUserWithEmailAndPassword(auth, email, password); // Create a new user with email and password
-
-    // Sets the name on the Auth account so email users match Google users who get one automatically
-    await updateProfile(user, { displayName: `${first} ${last}` });
-
-    // Store additional user information in Firestore
-    await setDoc(doc(db, 'users', user.uid), {
-        forename: first,
-        surname: last,
-        createdAt: serverTimestamp()
-    });
-}
+export const signUpWithEmail = (email: string, password: string) => createUserWithEmailAndPassword(auth, email, password);
 
 /**
- * Saves the user's profile details for a user by saving their profile details to Firestore.
+ * Saves the user's profile details to Firestore and sets their name on their Auth account.
  * @param details The profile details provided by the user, including forename, surname, date of birth, gender and phone number.
- * @param isNewProfile True if the user has no profile yet for Google users, so the creation time is recorded.
+ * @param isNewProfile True if the user has no profile yet, so the creation time is recorded.
  * @throws Will throw an error if the user is not logged in.
  */
 export async function saveProfileDetails(details: ProfileDetails, isNewProfile: boolean) {
     const user = auth.currentUser;
     if (!user) throw new Error('User not found'); // If the user is not logged in, throw an error
 
+    const forename = details.forename.trim();
+    const surname = details.surname.trim();
+
+    // Set the name on the Auth account so the header shows it, as sign-up no longer asks for it
+    await updateProfile(user, { displayName: `${forename} ${surname}` });
+
     // Create a profile object with the provided profile details
     const profile: Record<string, unknown> = {
-        forename : details.forename.trim(),
-        surname : details.surname.trim(),
-        dateOfBirth : details.dateOfBirth,
+        forename,
+        surname,
+        dateOfBirth: details.dateOfBirth,
         gender: details.gender
     };
 
@@ -58,7 +41,7 @@ export async function saveProfileDetails(details: ProfileDetails, isNewProfile: 
     // Everyone accepts the terms during onboarding
     profile.termsAcceptedAt = serverTimestamp();
 
-    // Google users don't have a profile yet, so we record the creation time for them
+    // New users don't have a profile yet, so we record the creation time for them
     if (isNewProfile) profile.createdAt = serverTimestamp();
 
     await setDoc(doc(db, 'users', user.uid), profile, { merge: true }); // Merge the new profile data with any existing data in Firestore
