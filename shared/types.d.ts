@@ -14,7 +14,7 @@ export type Gender = 'female' | 'male' | 'other' | 'prefer-not-to-say';
 export interface UserProfile {
     forename: string;
     surname: string;
-    dateOfBirth?: string; // YYYY-MM-DD
+    dateOfBirth: string; // YYYY-MM-DD
     gender: Gender;
     phone?: string; // carers only
     termsAcceptedAt: Timestamp;
