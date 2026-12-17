@@ -2,7 +2,8 @@
 
 import time
 from nfc_reader import NFCReader
-from config import TAP_COOLDOWN_SECONDS, LED_RESULT_SECONDS
+from config import LED_RESULT_SECONDS
+from cooldown import is_in_cooldown
 from device import get_reader_id
 from tap_message import build_tap_message
 from uploader import TapUploader
@@ -58,7 +59,7 @@ while True:
         # Get the current time, using monotonic as time can jump suddenly when it syncs after booting
         current_time = time.monotonic()
 
-        if uid == last_uid and (current_time - last_tap_time) < TAP_COOLDOWN_SECONDS:
+        if is_in_cooldown(uid, last_uid, current_time, last_tap_time):
             print("Tap ignored: cooldown active")
             leds.red() # Show red for error
             time.sleep(LED_RESULT_SECONDS)
