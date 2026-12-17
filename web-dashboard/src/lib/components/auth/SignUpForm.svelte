@@ -3,7 +3,8 @@
     import { Input } from '#lib/components/ui/input/index.js';
     import { FieldGroup, Field, FieldLabel, FieldDescription } from '#lib/components/ui/field/index.js';
     import { signUpWithEmail } from '#lib/auth/actions.js';
-    import { getErrorMessage, validateSignUp } from '#lib/auth/errors.js';
+    import { getErrorMessage } from '#lib/auth/errors.js';
+    import { validateSignUp } from '#lib/auth/validation.js';
 
     // Define the props for the SignUpForm component
     let { onError }: { onError: (message: string) => void } = $props();
@@ -24,7 +25,7 @@
         busy = true;
         // Attempt to create the account and handle any errors
         try {
-            await signUpWithEmail(email, password);
+            await signUpWithEmail({ email, password });
         } catch (error) {
             onError(getErrorMessage(error));
         } finally {

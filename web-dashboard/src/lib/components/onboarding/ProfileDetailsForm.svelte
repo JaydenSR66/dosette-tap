@@ -9,7 +9,8 @@
     import { DateInput } from '#lib/components/ui/date-input/index.js';
     import { authState } from '#lib/auth/state.svelte.js';
     import { saveProfileDetails } from '#lib/auth/actions.js';
-    import { getErrorMessage, validateProfileDetails } from '#lib/auth/errors.js';
+    import { getErrorMessage } from '#lib/auth/errors.js';
+    import { validateProfileDetails } from '#lib/auth/validation.js';
 
     // Define the props for the ProfileDetailsForm component
     let { onError }: { onError: (message: string) => void } = $props();

@@ -1,15 +1,15 @@
 import { createUserWithEmailAndPassword, GoogleAuthProvider, updateProfile, signInWithPopup, signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { auth, db } from "#lib/firebase.js";
-import type { ProfileDetails  } from "./actions.types.js";
+import type { Credentials, ProfileDetails } from './auth.types.js';
 
 export const signInWithGoogle = () => signInWithPopup(auth, new GoogleAuthProvider());
 
-export const signInWithEmail = (email: string, password: string) => signInWithEmailAndPassword(auth, email, password);
+export const signInWithEmail = ({ email, password }: Credentials) => signInWithEmailAndPassword(auth, email, password);
 
 export const logout = () => signOut(auth);
 
-export const signUpWithEmail = (email: string, password: string) => createUserWithEmailAndPassword(auth, email, password);
+export const signUpWithEmail = ({ email, password }: Credentials) => createUserWithEmailAndPassword(auth, email, password);
 
 /**
  * Saves the user's profile details to Firestore and sets their name on their Auth account.

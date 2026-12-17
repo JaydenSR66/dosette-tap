@@ -3,7 +3,8 @@
     import { Input } from '#lib/components/ui/input/index.js';
     import { FieldGroup, Field, FieldLabel } from '#lib/components/ui/field/index.js';
     import { signInWithEmail } from '#lib/auth/actions.js';
-    import { getErrorMessage, validateSignIn } from '#lib/auth/errors.js';
+    import { getErrorMessage } from '#lib/auth/errors.js';
+    import { validateSignIn } from '#lib/auth/validation.js';
 
     // Define the props for the SignInForm component
     let { onError }: { onError: (message: string) => void } = $props();
@@ -23,7 +24,7 @@
         busy = true;
         // Attempt to sign in with email and password and handle any errors
         try {
-            await signInWithEmail(email, password);
+            await signInWithEmail({ email, password });
         } catch (error) {
             onError(getErrorMessage(error));
         } finally {

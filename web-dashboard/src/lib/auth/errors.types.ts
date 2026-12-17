@@ -25,14 +25,3 @@ export const messages: Record<string, string> = {
     'auth/too-many-requests': 'Too many requests. Please try again later.',
     'auth/popup-closed-by-user': ''
 }
-
-export interface SignInDetails {
-    email: string;
-    password: string;
-}
-
-export interface SignUpDetails {
-    email: string;
-    password: string;
-    confirmPassword: string;
-}

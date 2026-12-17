@@ -51,7 +51,7 @@ describe('signInWithGoogle', () => {
 describe('signInWithEmail', () => {
     // Checks the email and password are passed to Firebase unchanged
     it('signs in with the email and password given', async () => {
-        await signInWithEmail('example@example.com', '123');
+        await signInWithEmail({email: 'example@example.com', password: '123'});
 
         expect(signInWithEmailAndPassword).toHaveBeenCalledWith(fakeAuth, 'example@example.com', '123');
     });
@@ -71,7 +71,7 @@ describe('logout', () => {
 describe('signUpWithEmail', () => {
     // Checks the account is created with the email and password
     it('creates the account with the email and password', async () => {
-        await signUpWithEmail('johndoe@example.com', 'password123');
+        await signUpWithEmail({ email: 'johndoe@example.com', password: 'password123' });
 
         expect(createUserWithEmailAndPassword).toHaveBeenCalledWith(fakeAuth, 'johndoe@example.com', 'password123');
     });
@@ -80,7 +80,7 @@ describe('signUpWithEmail', () => {
     it('does not save a profile', async () => {
         vi.mocked(createUserWithEmailAndPassword).mockResolvedValue({ user: { uid: 'user-1' } } as never);
 
-        await signUpWithEmail('johndoe@example.com', 'password123');
+        await signUpWithEmail({ email: 'johndoe@example.com', password: 'password123' });
 
         expect(setDoc).not.toHaveBeenCalled();
     });
