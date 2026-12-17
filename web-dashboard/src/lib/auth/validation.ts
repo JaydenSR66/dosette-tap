@@ -1,0 +1,87 @@
+import { messages } from './errors.types.js';
+import type { Credentials, SignUpDetails, ProfileDetails } from './auth.types.js';
+
+/**
+ * Validates the sign-in form inputs.
+ * @param details The details entered in the sign-in form.
+ * @returns A string containing the validation error message, or an empty string if inputs are valid.
+ */
+export function validateSignIn(details: Credentials): string {
+    const { email, password } = details;
+    const hasEmail = email.trim() !== '';
+    const hasPassword = password.trim() !== '';
+
+    if (!hasEmail && !hasPassword) return messages['validation/missing-both'];
+    if (!hasEmail) return messages['validation/missing-email'];
+    if (!hasPassword) return messages['validation/missing-password'];
+
+    return '';
+}
+
+/**
+ * Validates the sign-up form inputs.
+ * @param details The details entered in the sign-up form.
+ * @returns A string containing the validation error message or an empty string if inputs are valid.
+ */
+export function validateSignUp(details: SignUpDetails): string {
+    const { email, password, confirmPassword } = details;
+
+    if (!email.trim()) return messages['validation/missing-email'];
+    if (!email.includes('@')) return messages['validation/invalid-email'];
+    if (!password) return messages['validation/missing-password'];
+    if (password.length < 8) return messages['validation/short-password'];
+    if (password !== confirmPassword) return messages['validation/passwords-do-not-match'];
+
+    return '';
+}
+
+/**
+ * Calculates the age of a user based on their date of birth.
+ * @param dateOfBirth The user's date of birth in the format YYYY-MM-DD.
+ * @param currentDate The current date to use for age calculation. Defaults to the current date if not provided.
+ * @returns The calculated age of the user.
+ */
+export function getAge(dateOfBirth: string, currentDate: Date = new Date()): number {
+    // Split the date of birth string into year, month, and day components and convert them to numbers
+    const [year, month, day ] = dateOfBirth.split('-').map(Number);
+
+    let age = currentDate.getFullYear() - year; // Calculate the initial age by subtracting the birth year from the current year
+
+    // Check if the user has had their birthday this year. If not, subtract one from the age.
+    const hadBirthdayThisYear = currentDate.getMonth() + 1 > month || (currentDate.getMonth() + 1 === month && currentDate.getDate() >= day);
+    if (!hadBirthdayThisYear) {
+        age--;
+    }
+
+    return age;
+}
+
+/**
+ * Validates the profile details provided by the user during onboarding.
+ * @param details The profile details provided by the user, forename, surname, date of birth, gender and phone number.
+ * @param termsAccepted True if the user has accepted the terms, false if they have not.
+ * @param today The current date to use for age calculation. Defaults to the current date if not provided.
+ * @returns A string containing the validation error message or an empty string if inputs are valid.
+ */
+export function validateProfileDetails(details: ProfileDetails, termsAccepted: boolean, today: Date = new Date()): string {
+    const { forename, surname, dateOfBirth, gender, phone } = details;
+
+    // Validate that the forename, surname, and date of birth are provided and valid
+    if (!forename.trim()) return messages['validation/missing-forename'];
+    if (!surname.trim()) return messages['validation/missing-surname'];
+    if (dateOfBirth === '') return messages['validation/missing-date-of-birth'];
+    if (!gender) return messages['validation/missing-gender'];
+
+    // Ensure the date of birth is in the correct format and is a valid age
+    const age = getAge(dateOfBirth, today);
+    if (age < 0 || age > 120) return messages['validation/invalid-date-of-birth'];
+    if (age < 18) return messages['validation/under-18'];
+
+    // Phone number is optional, but if provided it must be a valid UK mobile number starting with 07 and 11 digits long
+    if (phone && !/^07\d{9}$/.test(phone.replace(/\s+/g, ''))) return messages['validation/invalid-phone'];
+
+    // Everyone must accept the terms during onboarding
+    if (!termsAccepted) return messages['validation/terms-not-accepted'];
+
+    return '';
+}

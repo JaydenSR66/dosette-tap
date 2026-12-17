@@ -14,10 +14,11 @@ export type Gender = 'female' | 'male' | 'other' | 'prefer-not-to-say';
 export interface UserProfile {
     forename: string;
     surname: string;
-    dateOfBirth?: string; // YYYY-MM-DD
-    gender?: Gender;
+    dateOfBirth: string; // YYYY-MM-DD
+    gender: Gender;
     phone?: string; // carers only
     termsAcceptedAt: Timestamp;
+    onboardedAt?: Timestamp;
     createdAt: Timestamp;
 }
 
@@ -61,8 +62,9 @@ export interface AlertSettings {
 export interface Member {
     role: Role;
     relationship?: string; // carers only
-    receivesAlerts?: boolean; // carers only
-    joinedAt: Timestamp;
+    receiveEscalationAlerts?: boolean; // carers only
+    receiveTakenAlerts?: boolean; // carers only
+    joinedAt: Timestamp
 }
 
 // invites/{code}
@@ -71,7 +73,7 @@ export interface Invite {
     role: 'carer' | 'patient';
     createdBy: string;
     expiresAt: Timestamp;
-    used: boolean;
+    usedBy?: boolean;
 }
 
 export type DoseStatus = 'pending' | 'taken' | 'missed';
@@ -80,6 +82,7 @@ export type DoseStatus = 'pending' | 'taken' | 'missed';
 export interface DoseRecord {
     scheduledDoseId: string;
     dueAt: Timestamp;
+    escalatedAt: Timestamp;
     status: DoseStatus;
     takenAt?: Timestamp;
     tapEventId?: string;

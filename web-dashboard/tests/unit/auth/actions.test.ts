@@ -51,7 +51,7 @@ describe('signInWithGoogle', () => {
 describe('signInWithEmail', () => {
     // Checks the email and password are passed to Firebase unchanged
     it('signs in with the email and password given', async () => {
-        await signInWithEmail('example@example.com', '123');
+        await signInWithEmail({email: 'example@example.com', password: '123'});
 
         expect(signInWithEmailAndPassword).toHaveBeenCalledWith(fakeAuth, 'example@example.com', '123');
     });
@@ -67,32 +67,21 @@ describe('logout', () => {
 });
 
 // Validate that a new account is created and the profile is saved to Firestore.
+// Validate that a new account is created, with the profile left for onboarding
 describe('signUpWithEmail', () => {
-    // Checks the account is created, the name is set and the profile is saved with trimmed names
-    it('creates the account, sets the name and saves the profile', async () => {
-        const user = { uid: 'user-1' };
-        vi.mocked(createUserWithEmailAndPassword).mockResolvedValue({ user } as never);
-        vi.mocked(doc).mockReturnValue('user-doc' as never);
-
-        // Call the function with names that have extra spaces to ensure they are trimmed
-        await signUpWithEmail(' John ', ' Doe ', 'johndoe@example.com', 'password123');
+    // Checks the account is created with the email and password
+    it('creates the account with the email and password', async () => {
+        await signUpWithEmail({ email: 'johndoe@example.com', password: 'password123' });
 
         expect(createUserWithEmailAndPassword).toHaveBeenCalledWith(fakeAuth, 'johndoe@example.com', 'password123');
-        expect(updateProfile).toHaveBeenCalledWith(user, { displayName: 'John Doe' });
-        expect(doc).toHaveBeenCalledWith(fakeDb, 'users', 'user-1');
-        expect(setDoc).toHaveBeenCalledWith('user-doc', {
-            forename: 'John', // Check the names are trimmed before saving
-            surname: 'Doe',
-            termsAcceptedAt: 'now',
-            createdAt: 'now'
-        });
     });
 
-    // Checks that no profile is saved if Firebase refuses to create the account
-    it('does not save a profile if the account cannot be created', async () => {
-        vi.mocked(createUserWithEmailAndPassword).mockRejectedValue(new Error('email in use'));
+    // Checks no profile is saved, as names are now collected during onboarding
+    it('does not save a profile', async () => {
+        vi.mocked(createUserWithEmailAndPassword).mockResolvedValue({ user: { uid: 'user-1' } } as never);
 
-        await expect(signUpWithEmail('John', 'Doe', 'johndoe@example.com', 'password123')).rejects.toThrow('email in use');
+        await signUpWithEmail({ email: 'johndoe@example.com', password: 'password123' });
+
         expect(setDoc).not.toHaveBeenCalled();
     });
 });

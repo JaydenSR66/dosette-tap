@@ -2,8 +2,51 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // Checks the signed-in user is a member of the patient
+    function isMember(patientId) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/patients/$(patientId)/members/$(request.auth.uid));
+    }
+
+    // Checks the signed-in user is the patient's primary carer
+    function isPrimary(patientId) {
+      return isMember(patientId)
+        && get(/databases/$(database)/documents/patients/$(patientId)/members/$(request.auth.uid)).data.role == 'primary';
+    }
+
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /patients/{patientId} {
+      // Only members can see the patient
+      allow read: if isMember(patientId);
+
+      // A signed-in user can create a patient if they are recorded as the creator and as confirming consent,
+      // and they add themselves as the primary member in the same batch
+      allow create: if request.auth != null
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.consentConfirmedBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/patients/$(patientId)/members/$(request.auth.uid)).data.role == 'primary';
+
+      // Only the primary carer can change the patient
+      allow update: if isPrimary(patientId);
+
+      match /members/{uid} {
+        // Members can see who else is linked to the patient
+        allow read: if isMember(patientId);
+
+        // When a new patient is created, the creator adds themselves as primary.
+        // The patient must not exist yet, so this can't be used to take over an existing patient.
+        allow create: if request.auth != null
+          && request.auth.uid == uid
+          && request.resource.data.role == 'primary'
+          && request.resource.data.joinedAt == request.time
+          && !exists(/databases/$(database)/documents/patients/$(patientId))
+          && getAfter(/databases/$(database)/documents/patients/$(patientId)).data.createdBy == request.auth.uid;
+      }
     }
   }
 }
