@@ -1,9 +1,9 @@
 <script lang="ts">
     import { Button } from '#lib/components/ui/button/index.js';
     import { Input } from '#lib/components/ui/input/index.js';
-    import { Label } from '#lib/components/ui/label/index.js';
+    import { FieldGroup, Field, FieldLabel } from '#lib/components/ui/field/index.js';
     import { signInWithEmail } from '#lib/auth/actions.js';
-    import {getErrorMessage, validateSignIn} from "#lib/auth/errors.js";
+    import { getErrorMessage, validateSignIn } from '#lib/auth/errors.js';
 
     // Define the props for the SignInForm component
     let { onError }: { onError: (message: string) => void } = $props();
@@ -16,7 +16,7 @@
         event.preventDefault();
 
         // Used to send our own validation messages rather than the default browser messages
-        const validationError  = validateSignIn({email, password});
+        const validationError = validateSignIn({ email, password });
         onError(validationError);
         if (validationError) return;
 
@@ -33,15 +33,19 @@
 </script>
 
 <form novalidate onsubmit={handleSubmit}>
-    <div class="flex flex-col gap-6">
-        <div class="grid gap-2">
-            <Label for="email">Email</Label>
+    <FieldGroup>
+        <Field>
+            <FieldLabel for="email">Email</FieldLabel>
             <Input id="email" type="email" placeholder="you@example.com" autocomplete="email" bind:value={email} />
-        </div>
-        <div class="grid gap-2">
-            <Label for="password">Password</Label>
-            <Input id="password" type="password" placeholder="must have at least 8 characters" autocomplete="new-password" bind:value={password} />
-        </div>
-        <Button type="submit" class="w-full" disabled={busy}>Sign In</Button>
-    </div>
+        </Field>
+
+        <Field>
+            <FieldLabel for="password">Password</FieldLabel>
+            <Input id="password" type="password" autocomplete="current-password" bind:value={password} />
+        </Field>
+
+        <Field>
+            <Button type="submit" disabled={busy}>Sign in</Button>
+        </Field>
+    </FieldGroup>
 </form>
