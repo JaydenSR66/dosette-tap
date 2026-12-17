@@ -4,12 +4,12 @@ import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore';
 
 // DosetteTap web app configuration
 const firebaseConfig = {
-	apiKey: 'AIzaSyBLCyJ4J1l7wZwXTAQZWgG25N9zoV8gOow',
-	authDomain: 'dosetta-tap.firebaseapp.com',
-	projectId: 'dosetta-tap',
-	storageBucket: 'dosetta-tap.firebasestorage.app',
-	messagingSenderId: '831728696798',
-	appId: '1:831728696798:web:6624052698436cf7e7314f'
+	apiKey: 'AIzaSyAQ70NZQohIVLYsE6jhcKGLx4HNoZSVqa4',
+	authDomain: 'dosette-tap.firebaseapp.com',
+	projectId: 'dosette-tap',
+	storageBucket: 'dosette-tap.firebasestorage.app',
+	messagingSenderId: '1003656502311',
+	appId: '1:1003656502311:web:9ec0b2343cbc5123ae0202'
 };
 
 // Initialise Firebase and the services we use
