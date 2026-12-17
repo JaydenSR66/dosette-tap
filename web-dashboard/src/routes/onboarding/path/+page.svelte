@@ -17,7 +17,7 @@
             href: '/onboarding/join',
             icon: KeyRoundIcon,
             title: 'Join with an invite code',
-            description: 'Use a code from a carer to join a patient who is already set up.'
+            description: 'Use a code you\'ve been sent to join as a carer, or as the patient.'
         }
     ];
 </script>
